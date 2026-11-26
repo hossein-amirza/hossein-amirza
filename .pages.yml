@@ -1,0 +1,106 @@
+
+media:
+  input: assets/images/stories
+  output: /assets/images/stories
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+
+content:
+  - name: stories
+    label: داستانک‌ها
+    type: collection
+    path: _stories
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+
+    operations:
+      create: true
+      rename: false
+      delete: false
+
+    view:
+      primary: title
+      fields:
+        - title
+        - subtitle
+        - date
+        - category
+        - excerpt
+      sort:
+        - date
+        - title
+      search:
+        - title
+        - subtitle
+        - excerpt
+        - category
+      default:
+        sort: date
+        order: desc
+
+    fields:
+      - name: title
+        label: عنوان داستانک
+        type: string
+        required: true
+        pattern:
+          regex: '^.{3,80}$'
+          message: عنوان باید بین ۳ تا ۸۰ کاراکتر باشد
+
+      - name: subtitle
+        label: زیرعنوان
+        type: string
+
+      - name: author
+        label: نویسنده
+        type: string
+        default: "حسین محمدی آمیرزا"
+
+      - name: date
+        label: تاریخ انتشار
+        type: date
+        options:
+          format: "yyyy-MM-dd"
+
+      - name: category
+        label: دسته‌بندی
+        type: select
+        options:
+          values:
+            - داستانک
+            - داستان کوتاه
+            - فلش‌فیکشن
+            - مینی‌مال
+
+      - name: excerpt
+        label: خلاصه داستانک
+        type: text
+        pattern:
+          regex: '^[\s\S]{10,200}$'
+          message: خلاصه باید بین ۱۰ تا ۲۰۰ کاراکتر باشد
+
+      - name: poster
+        label: تصویر اصلی داستانک
+        type: image
+        options:
+          path: assets/images/stories
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+
+      - name: tags
+        label: برچسب‌ها
+        type: string
+        list: true
+
+      - name: body
+        label: متن کامل داستانک
+        type: rich-text
+        options:
+          format: markdown
+          path: assets/images/stories
