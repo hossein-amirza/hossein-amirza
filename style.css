@@ -1,12 +1,55 @@
 /* =========================================================
    HOSSEIN AMIRZA — MULTI-THEME LAYOUT
-   نسخه یکپارچه و ارتقایافته
-   - هر بخش رنگ خودش را دارد
+   نسخه نهایی یکپارچه
+   - تم چندبخشی (هر بخش رنگ خودش)
+   - تایپوگرافی اصلاح‌شده فارسی (Vazirmatn + Nastaliq)
    - سازگار با HTML جدید داستانک‌ها
-   - اصلاح باگ‌ها و بهبود دسترس‌پذیری
+   - RTL کامل، دسترس‌پذیری، ریسپانسیو
    ========================================================= */
 
-/* ===== متغیرهای پایه (تم مشکی-طلایی) ===== */
+/* =========================================================
+   1) FONT-FACE — فونت‌های محلی
+   فایل‌ها را در assets/fonts/ قرار دهید
+   ========================================================= */
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  src: url('/assets/fonts/NotoNastaliqUrdu-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Nastaliq Urdu';
+  src: url('/assets/fonts/NotoNastaliqUrdu-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/fonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/fonts/Vazirmatn-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Vazirmatn';
+  src: url('/assets/fonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================
+   2) ROOT VARIABLES
+   ========================================================= */
 :root {
   --bg: #11100e;
   --surface: #191714;
@@ -18,38 +61,197 @@
   --gold-soft: rgba(200, 166, 106, .12);
   --line: rgba(220, 194, 147, .18);
   --width: 1160px;
-  --nastaliq: 'Noto Nastaliq Urdu', 'IranNastaliq', Tahoma, serif;
-  --sans: 'Vazirmatn', Tahoma, sans-serif;
+  --nastaliq: 'Noto Nastaliq Urdu', 'IranNastaliq', 'Nastaliq', Tahoma, serif;
+  --sans: 'Vazirmatn', 'IRANSans', 'Segoe UI', Tahoma, sans-serif;
   color-scheme: dark;
 }
 
-/* ===== پایه ===== */
+/* =========================================================
+   3) BASE / TYPOGRAPHY
+   ========================================================= */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
+html {
+  direction: rtl;
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--sans);
-  font-size: 16px;
-  line-height: 2;
+  font-size: 17px;
+  line-height: 2.1;
+  letter-spacing: 0;
+  text-align: right;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
+
 img { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
-a:focus-visible, button:focus-visible, input:focus-visible {
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--gold-light);
   outline-offset: 4px;
 }
+
 .container {
   width: min(var(--width), calc(100% - 44px));
   margin-inline: auto;
 }
+
 #main-content { min-height: 60vh; }
 
+p {
+  font-family: var(--sans);
+  line-height: 2.1;
+  margin: 0 0 1em;
+  overflow-wrap: anywhere;
+}
+
+/* --- تیترها با نستعلیق --- */
+h1, h2, h3, h4,
+.hero h1,
+.hero h2,
+.section-heading h2,
+.manifesto-content h2,
+.philosophy-content h2,
+.quote-inner h2,
+.featured-content h2,
+.new-work-content h2,
+.poems-gateway-title,
+.poem-showcase-title,
+.poem-card h3,
+.book-info h3,
+.screenplay-info h3,
+.series-content h3,
+.stories-hero h1,
+.stories-heading h2,
+.story-card-content h3,
+.stories-empty h3,
+.literary-title,
+.literary-content h2,
+.literary-content h3,
+.literary-content h4 {
+  font-family: var(--nastaliq);
+  font-weight: 700;
+  line-height: 2.1;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
+  margin-top: 0;
+}
+
+/* --- متن‌های بدنه: Vazirmatn (نه نستعلیق) --- */
+.hero-lead,
+.hero-description,
+.hero-pretitle,
+.about-main p,
+.about-main .about-lead,
+.manifesto-content p,
+.philosophy-content p,
+.quote-inner blockquote,
+.featured-content h3,
+.featured-content p,
+.new-work-content p,
+.series-intro,
+.series-content p,
+.poem-card-excerpt,
+.poem-showcase-text,
+.poem-showcase-meta,
+.book-info p,
+.screenplay-info p,
+.contact-message p,
+.contact-item a,
+.contact-item strong,
+.stories-hero p,
+.stories-heading p,
+.stories-intro,
+.stories-intro p,
+.story-card-excerpt,
+.story-card-subtitle,
+.stories-empty p,
+.stories-closing p,
+.literary-subtitle,
+.literary-intro,
+.literary-footer > p {
+  font-family: var(--sans);
+  line-height: 2.05;
+  letter-spacing: 0;
+}
+
+/* --- اندازه‌های اختصاصی تیترها --- */
+.hero h1 {
+  font-size: clamp(44px, 6vw, 76px);
+  line-height: 1.9;
+  margin-bottom: 0.4em;
+}
+.hero h1 span {
+  display: block;
+  margin-top: 0.35em;
+  font-size: 0.5em;
+  line-height: 1.9;
+  color: var(--gold-light);
+}
+.hero h2 {
+  font-family: var(--sans);
+  font-size: clamp(18px, 2vw, 23px);
+  font-weight: 500;
+  line-height: 2;
+  color: #d8cbbb;
+  margin: 0.5em 0 1em;
+}
+.hero h2 span { color: var(--gold-light); }
+.hero-pretitle {
+  font-family: var(--sans);
+  font-size: 17px;
+  color: var(--muted);
+  margin: 22px 0 8px;
+}
+.hero-pretitle span { color: var(--gold-light); }
+.hero-lead {
+  max-width: 650px;
+  margin: 0 0 14px;
+  font-size: 17px;
+  line-height: 2.2;
+}
+.hero-description {
+  max-width: 630px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.section-heading h2 {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.9;
+}
+.stories-hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  line-height: 1.9;
+}
+.stories-heading h2 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1.9;
+}
+.story-card-content h3 {
+  font-size: 1.2rem;
+  line-height: 2;
+}
+.book-info h3,
+.screenplay-info h3 {
+  font-size: 18px;
+  line-height: 2;
+}
+
 /* =========================================================
-   HERO — مشکی + طلایی
+   4) HERO — مشکی + طلایی
    ========================================================= */
 .hero {
   position: relative;
@@ -79,22 +281,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--gold); font-size: 12px;
 }
 .eyebrow-line { width: 30px; height: 1px; background: var(--gold); }
-.hero-pretitle {
-  margin: 22px 0 8px; color: var(--muted); font-size: 17px;
-}
-.hero-pretitle span, .hero h1 span, .hero h2 span { color: var(--gold-light); }
-.hero h1 {
-  margin: 0;
-  font-size: clamp(38px, 6vw, 68px);
-  font-weight: 900; line-height: 1.45;
-  font-family: var(--nastaliq);
-}
-.hero h2 {
-  margin: 10px 0 22px; color: #d8cbbb;
-  font-size: clamp(16px, 2vw, 21px); font-weight: 500;
-}
-.hero-lead { max-width: 650px; margin: 0 0 14px; font-size: 17px; line-height: 2.2; }
-.hero-description { max-width: 630px; margin: 0; color: var(--muted); font-size: 14px; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
 .btn {
@@ -164,14 +350,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-size: 12px; letter-spacing: 1px;
   transition: all .3s ease; z-index: 5;
 }
-.hero-scroll:hover { color: var(--ink); transform: translateX(-50%) translateY(-4px); }
+.hero-scroll:hover {
+  color: var(--ink);
+  transform: translateX(-50%) translateY(-4px);
+}
 .hero-scroll i {
   display: block; width: 1px; height: 30px;
   background: linear-gradient(180deg, var(--gold-light), transparent);
 }
 
 /* =========================================================
-   IDENTITY STRIP — مشکی + طلایی تیره
+   5) IDENTITY STRIP
    ========================================================= */
 .identity-strip {
   border-block: 1px solid var(--line);
@@ -194,7 +383,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .identity-item div span { color: var(--muted); font-size: 11px; }
 
 /* =========================================================
-   MANIFESTO — قهوه‌ای گرم + کرم
+   6) MANIFESTO
    ========================================================= */
 .manifesto-section {
   padding: clamp(60px, 8vw, 100px) 0;
@@ -224,18 +413,20 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   color: var(--gold-light); margin: 0 0 12px;
 }
 .manifesto-content h2 {
-  font-family: var(--nastaliq);
-  font-size: clamp(24px, 3.5vw, 38px);
-  line-height: 1.7; margin: 0 0 16px;
+  line-height: 1.9;
+  margin: 0 0 16px;
   color: #f5e9d5;
 }
 .manifesto-content h2 em { color: var(--gold-light); font-style: normal; }
 .manifesto-content p {
-  color: #c9b9a3; font-size: 15px; margin: 0; max-width: 700px;
+  color: #c9b9a3;
+  font-size: 15px;
+  margin: 0;
+  max-width: 700px;
 }
 
 /* =========================================================
-   STATS — مشکی + طلایی تیره
+   7) STATS
    ========================================================= */
 .stats-section {
   padding-block: 28px;
@@ -259,7 +450,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .stat-label { color: var(--muted); font-size: 12px; }
 
 /* =========================================================
-   ABOUT — مشکی + طلایی
+   8) ABOUT
    ========================================================= */
 .section { padding-block: clamp(60px, 8vw, 105px); }
 .about-section { background: var(--bg); }
@@ -272,14 +463,12 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   display: inline-block; margin-bottom: 9px;
   color: var(--gold); font-size: 12px; font-weight: bold;
 }
-.section-heading h2 {
-  margin: 0;
-  font-size: clamp(26px, 4vw, 42px);
-  line-height: 1.55;
-  font-family: var(--nastaliq);
-}
 .section-heading h2 em { color: var(--gold-light); font-style: normal; }
-.section-heading p { margin: 8px 0 0; color: var(--muted); font-size: 14px; }
+.section-heading p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
 .section-index {
   color: rgba(200,166,106,.55);
   font: 42px Georgia, serif;
@@ -297,7 +486,11 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   gap: 50px;
 }
 .about-main p { color: var(--muted); line-height: 2.05; }
-.about-main .about-lead { color: var(--ink); font-size: 18px; line-height: 2.1; }
+.about-main .about-lead {
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 2.1;
+}
 .about-profile {
   padding: 26px;
   border: 1px solid var(--line);
@@ -330,7 +523,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* =========================================================
-   QUOTE — سرمه‌ای تیره + طلایی
+   9) QUOTE
    ========================================================= */
 .quote-section {
   position: relative;
@@ -351,9 +544,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   line-height: 1; margin-top: -20px;
 }
 .quote-inner h2 {
-  font-family: var(--nastaliq);
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 700; color: #f0e5d5;
+  line-height: 1.9;
+  color: #f0e5d5;
   margin: 8px 0 16px;
 }
 .quote-inner blockquote {
@@ -378,7 +570,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* =========================================================
-   BOOKS — سبز زیتونی + طلایی
+   10) BOOKS — سبز زیتونی
    ========================================================= */
 .books-section {
   background: #141a12;
@@ -435,27 +627,29 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: 4px 12px; border-radius: 999px; z-index: 2;
 }
 .book-info { padding: 17px 18px 21px; }
-.book-type {
-  color: #d4c98a; font-size: 11px;
-}
+.book-type { color: #d4c98a; font-size: 11px; }
 .book-info h3 {
-  margin: 5px 0; font-size: 17px;
-  font-family: var(--nastaliq);
+  margin: 5px 0;
   color: #f0e9d0;
 }
 .book-info p {
-  margin: 0; color: #9aab88;
-  font-size: 12px; line-height: 1.85;
+  margin: 0;
+  color: #9aab88;
+  font-size: 12px;
+  line-height: 1.85;
 }
 .section-closing {
   display: flex; align-items: center; justify-content: center;
   gap: 20px; margin-top: 40px;
   font-size: 13px;
 }
-.closing-line { display: block; width: 40px; height: 1px; background: currentColor; opacity: .3; }
+.closing-line {
+  display: block; width: 40px; height: 1px;
+  background: currentColor; opacity: .3;
+}
 
 /* =========================================================
-   FEATURED — مشکی + طلایی تیره
+   11) FEATURED
    ========================================================= */
 .featured-work {
   padding: clamp(60px, 8vw, 100px) 0;
@@ -486,21 +680,23 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   font-weight: 700; color: var(--gold-light); opacity: .5;
 }
 .featured-content h2 {
-  font-family: var(--nastaliq);
-  font-size: clamp(28px, 3.5vw, 44px);
-  font-weight: 700; line-height: 1.3; margin: 0;
+  line-height: 1.9;
+  margin: 0;
 }
 .featured-content h3 {
+  font-family: var(--sans);
   font-size: 1.15rem; font-weight: 500;
   color: #dfd1c0; margin: 0;
 }
 .featured-content p {
-  color: var(--muted); font-size: 14px;
-  max-width: 540px; margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  max-width: 540px;
+  margin: 0;
 }
 
 /* =========================================================
-   SCREENPLAYS — قرمز آجری + کرم
+   12) SCREENPLAYS — قرمز آجری
    ========================================================= */
 .screenplay-section {
   background: #2a1512;
@@ -548,17 +744,18 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .screenplay-info { padding: 17px 18px 21px; }
 .screenplay-info small { color: #e0a888; font-size: 11px; }
 .screenplay-info h3 {
-  margin: 5px 0; font-size: 17px;
-  font-family: var(--nastaliq);
+  margin: 5px 0;
   color: #fae5d5;
 }
 .screenplay-info p {
-  margin: 0; color: #c0a090;
-  font-size: 12px; line-height: 1.85;
+  margin: 0;
+  color: #c0a090;
+  font-size: 12px;
+  line-height: 1.85;
 }
 
 /* =========================================================
-   SERIES — بنفش تیره + طلایی
+   13) SERIES — بنفش تیره
    ========================================================= */
 .series-section {
   background: #1a1226;
@@ -598,10 +795,16 @@ a.series-item:hover {
   transition: transform .4s ease;
 }
 .series-item:hover .series-cover img { transform: scale(1.06); }
-.series-content h3 { margin: 0; font-size: 16px; color: #e8d8f8; }
+.series-content h3 {
+  margin: 0;
+  font-size: 16px;
+  color: #e8d8f8;
+}
 .series-content p {
-  margin: 3px 0 0; color: #a898b8;
-  font-size: 12px; line-height: 1.8;
+  margin: 3px 0 0;
+  color: #a898b8;
+  font-size: 12px;
+  line-height: 1.8;
 }
 .series-arrow {
   color: #c8a0e0; font-size: 23px;
@@ -610,7 +813,7 @@ a.series-item:hover {
 .series-item:hover .series-arrow { transform: translateX(-6px); }
 
 /* =========================================================
-   POEMS GATEWAY — فیروزه‌ای + نیلی + بنفش (هنری)
+   14) POEMS GATEWAY
    ========================================================= */
 .poems-gateway {
   position: relative;
@@ -652,9 +855,7 @@ a.series-item:hover {
 }
 .poems-gateway-title {
   margin: 0 0 28px;
-  font-family: var(--nastaliq);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  line-height: 1.7; font-weight: 700;
+  line-height: 1.9;
   color: #f0f8fc;
 }
 .poems-gateway-title span {
@@ -685,9 +886,8 @@ a.series-item:hover {
   transition: opacity .4s ease;
 }
 .poem-showcase-title {
-  font-family: var(--nastaliq);
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  font-weight: 700; color: #c8f0ff;
+  line-height: 1.9;
+  color: #c8f0ff;
   margin: 0 0 12px;
 }
 .poem-showcase-text {
@@ -701,7 +901,10 @@ a.series-item:hover {
   flex-wrap: wrap; gap: 12px;
   font-size: 13px; color: #b8c8d8;
 }
-.poem-showcase-number { color: #a8e0f0; font-variant-numeric: tabular-nums; }
+.poem-showcase-number {
+  color: #a8e0f0;
+  font-variant-numeric: tabular-nums;
+}
 .poem-showcase-loading { opacity: .65; font-style: italic; }
 
 .poems-actions {
@@ -743,7 +946,10 @@ a.series-item:hover {
   font-family: inherit; font-size: 12px;
   cursor: pointer; transition: all .25s ease;
 }
-.poem-filter-btn:hover { border-color: #a8e0f0; color: #f0f8fc; }
+.poem-filter-btn:hover {
+  border-color: #a8e0f0;
+  color: #f0f8fc;
+}
 .poem-filter-btn.is-active {
   background: #a8e0f0; color: #0a1420;
   border-color: #a8e0f0; font-weight: 700;
@@ -773,7 +979,7 @@ a.series-item:hover {
 }
 
 /* =========================================================
-   POEMS GRID — صورتی کهن + کرم (هنری)
+   15) POEMS GRID
    ========================================================= */
 .poems-grid-section {
   background: #2a1f28;
@@ -821,16 +1027,20 @@ a.series-item:hover {
   color: #e0b8c8; letter-spacing: 1px;
 }
 .poem-card h3 {
-  font-size: 1.1rem; font-weight: 700;
-  line-height: 1.7; margin: 0;
-  font-family: var(--nastaliq);
+  font-size: 1.1rem;
+  line-height: 2;
+  margin: 0;
   color: #fae8ee;
 }
 .poem-card-excerpt {
-  font-size: 14px; color: #c0b0b8;
-  line-height: 2; margin: 0;
-  display: -webkit-box; -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 14px;
+  color: #c0b0b8;
+  line-height: 2;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .poem-card-footer {
   display: flex; align-items: center; justify-content: space-between;
@@ -851,8 +1061,7 @@ a.series-item:hover {
 }
 
 /* =========================================================
-   STORIES — قهوه‌ای کهن + کرم (ادبی)
-   نسخه ارتقایافته: سازگار با HTML جدید + هماهنگ با تم سایت
+   16) STORIES — قهوه‌ای کهن + کرم
    ========================================================= */
 .stories-section {
   --stories-bg: #221a13;
@@ -873,7 +1082,6 @@ a.series-item:hover {
   color: var(--stories-ink);
 }
 
-/* ----- Hero داستانک‌ها ----- */
 .stories-hero {
   position: relative;
   isolation: isolate;
@@ -912,10 +1120,6 @@ a.series-item:hover {
 }
 .stories-hero h1 {
   margin: 1.1rem 0 0.5rem;
-  font-family: var(--nastaliq);
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 700;
-  line-height: 1.45;
   color: var(--stories-ink);
 }
 .stories-hero h1 span {
@@ -986,7 +1190,6 @@ a.series-item:hover {
   color: var(--stories-accent);
 }
 
-/* ----- بدنه اصلی ----- */
 .stories-main {
   padding-block: clamp(2.5rem, 6vw, 4rem);
 }
@@ -1004,9 +1207,6 @@ a.series-item:hover {
 }
 .stories-heading h2 {
   margin: 0.4rem 0 0.5rem;
-  font-family: var(--nastaliq);
-  font-size: clamp(1.6rem, 3vw, 2.15rem);
-  line-height: 1.6;
   color: var(--stories-ink);
 }
 .stories-heading h2 em {
@@ -1026,7 +1226,6 @@ a.series-item:hover {
   color: rgba(216, 184, 136, 0.28);
 }
 
-/* ----- نقل‌قول ----- */
 .stories-section .stories-intro {
   position: relative;
   max-width: none;
@@ -1040,9 +1239,7 @@ a.series-item:hover {
   font-size: 0.98rem;
   line-height: 2.15;
 }
-.stories-intro p {
-  margin: 0;
-}
+.stories-intro p { margin: 0; }
 .stories-quote-mark {
   position: absolute;
   top: 0.4rem;
@@ -1054,14 +1251,12 @@ a.series-item:hover {
   pointer-events: none;
 }
 
-/* ----- گرید کارت‌ها ----- */
 .stories-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
-/* ----- کارت داستان ----- */
 .story-card {
   display: flex;
   flex-direction: column;
@@ -1181,10 +1376,6 @@ a.series-item:hover {
 }
 .story-card-content h3 {
   margin: 0;
-  font-family: var(--nastaliq);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.7;
   color: var(--stories-ink);
 }
 .story-card-subtitle {
@@ -1226,7 +1417,6 @@ a.series-item:hover {
   transform: translateX(-4px);
 }
 
-/* ----- حالت خالی ----- */
 .stories-empty {
   grid-column: 1 / -1;
   display: flex;
@@ -1246,8 +1436,6 @@ a.series-item:hover {
 }
 .stories-empty h3 {
   margin: 0.5rem 0 0.25rem;
-  font-family: var(--nastaliq);
-  font-size: 1.15rem;
   color: var(--stories-ink);
 }
 .stories-empty p {
@@ -1255,7 +1443,6 @@ a.series-item:hover {
   font-size: 0.9rem;
 }
 
-/* ----- جمله پایانی ----- */
 .stories-closing {
   display: flex;
   align-items: center;
@@ -1276,7 +1463,7 @@ a.series-item:hover {
 }
 
 /* =========================================================
-   PHILOSOPHY — مشکی + طلایی (تیره)
+   17) PHILOSOPHY
    ========================================================= */
 .philosophy-section {
   padding: 70px 0;
@@ -1284,7 +1471,9 @@ a.series-item:hover {
   border-block: 1px solid var(--line);
 }
 .philosophy-grid {
-  display: grid; grid-template-columns: auto 1fr; gap: 40px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 40px;
   align-items: start;
 }
 .philosophy-label {
@@ -1300,16 +1489,23 @@ a.series-item:hover {
   color: var(--gold); font-family: Georgia, serif; opacity: .35;
 }
 .philosophy-content h2 {
-  font-family: var(--nastaliq);
-  font-size: clamp(24px, 3.5vw, 36px);
-  line-height: 1.7; margin: 0 0 16px;
+  line-height: 1.9;
+  margin: 0 0 16px;
   color: var(--ink);
 }
-.philosophy-content h2 em { color: var(--gold-light); font-style: normal; }
-.philosophy-content p { color: var(--muted); font-size: 15px; margin: 0; max-width: 680px; }
+.philosophy-content h2 em {
+  color: var(--gold-light);
+  font-style: normal;
+}
+.philosophy-content p {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+  max-width: 680px;
+}
 
 /* =========================================================
-   NEW WORK — مشکی + طلایی
+   18) NEW WORK
    ========================================================= */
 .new-work-section {
   padding: 70px 0;
@@ -1321,12 +1517,19 @@ a.series-item:hover {
   display: flex; flex-direction: column; align-items: center; gap: 16px;
 }
 .new-work-content h2 {
-  font-family: var(--nastaliq);
-  font-size: clamp(24px, 3.5vw, 36px);
-  font-weight: 700; margin: 0;
+  line-height: 1.9;
+  margin: 0;
 }
-.new-work-content p { color: var(--muted); font-size: 15px; max-width: 620px; }
-.new-work-items { display: flex; gap: 24px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+.new-work-content p {
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 620px;
+}
+.new-work-items {
+  display: flex; gap: 24px;
+  margin-top: 16px;
+  flex-wrap: wrap; justify-content: center;
+}
 .new-work-item {
   display: flex; align-items: center; gap: 16px;
   padding: 16px 24px;
@@ -1348,11 +1551,13 @@ a.series-item:hover {
 .new-work-item small { font-size: 12px; color: var(--muted); }
 
 /* =========================================================
-   CONTACT — مشکی + طلایی
+   19) CONTACT
    ========================================================= */
 .contact-section { background: var(--bg); }
 .contact-layout {
-  display: grid; grid-template-columns: 1.2fr .8fr; gap: 42px;
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 42px;
 }
 .contact-message, .contact-details {
   padding: 26px;
@@ -1368,7 +1573,11 @@ a.series-item:hover {
 }
 .contact-kicker { color: var(--gold); font-size: 12px; font-weight: 600; }
 .contact-message h3 { font-size: 22px; margin: 8px 0; }
-.contact-message p { color: var(--muted); font-size: 13px; line-height: 1.95; }
+.contact-message p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.95;
+}
 .contact-item {
   display: flex; flex-direction: column; gap: 3px;
   padding: 13px 0;
@@ -1377,30 +1586,31 @@ a.series-item:hover {
 .contact-item:last-child { border: 0; }
 .contact-item span { color: var(--gold); font-size: 11px; }
 .contact-item a, .contact-item strong {
-  font-size: 13px; overflow-wrap: anywhere;
+  font-size: 13px;
+  overflow-wrap: anywhere;
   transition: color .2s ease;
 }
 .contact-item a:hover { color: var(--gold-light); }
 
 /* =========================================================
-   LITERARY SHELL — صفحات آثار ادبی
+   20) LITERARY SHELL
    ========================================================= */
 .literary-shell .literary-title,
-.literary-shell .literary-subtitle,
 .literary-shell .literary-content h2,
 .literary-shell .literary-content h3,
-.literary-shell .literary-content h4,
+.literary-shell .literary-content h4 {
+  font-family: var(--nastaliq);
+  font-weight: 700;
+  line-height: 2.1;
+  letter-spacing: 0;
+}
+.literary-shell .literary-subtitle,
 .literary-shell .literary-intro,
 .literary-shell .literary-footer > p {
-  font-family: "Noto Nastaliq Urdu", var(--nastaliq) !important;
-}
-.literary-shell .literary-title,
-.literary-shell .literary-content h2,
-.literary-shell .literary-content h3 {
-  font-weight: 700 !important;
+  font-family: var(--sans);
+  line-height: 2.1;
 }
 
-/* فاصله‌گذاری اطلاعات نویسنده و تاریخ در صفحات آثار */
 .literary-meta {
   display: flex;
   flex-wrap: wrap;
@@ -1415,7 +1625,7 @@ a.series-item:hover {
 }
 
 /* =========================================================
-   RESPONSIVE
+   21) RESPONSIVE
    ========================================================= */
 @media (max-width: 1024px) {
   .books-grid,
@@ -1427,7 +1637,11 @@ a.series-item:hover {
 }
 
 @media (max-width: 900px) {
-  .hero-container { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
   .hero-visual { order: -1; width: min(65%, 260px); }
   .hero-lead, .hero-description { margin-inline: auto; }
   .hero-actions, .hero-meta { justify-content: center; }
@@ -1438,8 +1652,14 @@ a.series-item:hover {
   .featured-content { align-items: center; }
   .featured-content p { margin-inline: auto; }
   .contact-layout { grid-template-columns: 1fr; gap: 30px; }
-  .manifesto-grid, .philosophy-grid { grid-template-columns: 1fr; gap: 20px; }
-  .manifesto-label, .philosophy-label { flex-direction: row; gap: 12px; }
+  .manifesto-grid, .philosophy-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .manifesto-label, .philosophy-label {
+    flex-direction: row;
+    gap: 12px;
+  }
   .series-list { grid-template-columns: 1fr; }
   .identity-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .new-work-items { flex-direction: column; align-items: center; }
@@ -1450,7 +1670,7 @@ a.series-item:hover {
 @media (max-width: 680px) {
   body { font-size: 15px; }
   .container { width: min(var(--width), calc(100% - 28px)); }
-  .hero h1 { font-size: clamp(30px, 9vw, 44px); }
+  .hero h1 { font-size: clamp(32px, 9vw, 48px); line-height: 1.9; }
 
   .books-grid,
   .screenplay-grid,
@@ -1463,7 +1683,8 @@ a.series-item:hover {
 
   .series-item {
     grid-template-columns: 32px 68px minmax(0, 1fr) 20px;
-    gap: 10px; padding: 12px 2px;
+    gap: 10px;
+    padding: 12px 2px;
   }
   .series-cover { width: 68px; }
   .series-content h3 { font-size: 13px; }
@@ -1474,12 +1695,18 @@ a.series-item:hover {
   .poems-actions { flex-direction: column; align-items: stretch; }
   .poem-action { width: 100%; }
 
-  .identity-item { padding: 14px 8px; border-bottom: 1px solid var(--line); }
+  .identity-item {
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--line);
+  }
   .identity-item:nth-child(odd) { border-inline-start: 0; }
 
-  /* داستانک‌ها در موبایل */
   .stories-grid { grid-template-columns: 1fr; gap: 16px; }
-  .stories-heading { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .stories-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
   .stories-heading-index { display: none; }
   .stories-section .stories-intro {
     padding: 1.25rem 1.25rem 1.25rem 2.75rem;
@@ -1499,7 +1726,7 @@ a.series-item:hover {
 }
 
 /* =========================================================
-   ACCESSIBILITY — کاهش حرکت (هدفمند)
+   22) ACCESSIBILITY — کاهش حرکت
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
