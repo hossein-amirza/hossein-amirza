@@ -1,6 +1,9 @@
 /* =========================================================
    HOSSEIN AMIRZA — MULTI-THEME LAYOUT
-   هر بخش رنگ خودش را دارد
+   نسخه یکپارچه و ارتقایافته
+   - هر بخش رنگ خودش را دارد
+   - سازگار با HTML جدید داستانک‌ها
+   - اصلاح باگ‌ها و بهبود دسترس‌پذیری
    ========================================================= */
 
 /* ===== متغیرهای پایه (تم مشکی-طلایی) ===== */
@@ -16,6 +19,7 @@
   --line: rgba(220, 194, 147, .18);
   --width: 1160px;
   --nastaliq: 'Noto Nastaliq Urdu', 'IranNastaliq', Tahoma, serif;
+  --sans: 'Vazirmatn', Tahoma, sans-serif;
   color-scheme: dark;
 }
 
@@ -26,7 +30,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: 'Vazirmatn', Tahoma, sans-serif;
+  font-family: var(--sans);
   font-size: 16px;
   line-height: 2;
   -webkit-font-smoothing: antialiased;
@@ -65,7 +69,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .hero-container {
   position: relative;
   display: grid;
-  grid-templa.literary-metate-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
+  grid-template-columns: minmax(0, 1.15fr) minmax(280px, .85fr);
   align-items: center;
   gap: clamp(35px, 7vw, 95px);
 }
@@ -656,7 +660,7 @@ a.series-item:hover {
 .poems-gateway-title span {
   display: block; margin-top: 14px;
   font-size: .55em; font-weight: 400; line-height: 1.9;
-  color: #b8c8d8; font-family: 'Vazirmatn', sans-serif;
+  color: #b8c8d8; font-family: var(--sans);
 }
 .poems-divider {
   display: flex; align-items: center; justify-content: center;
@@ -847,6 +851,431 @@ a.series-item:hover {
 }
 
 /* =========================================================
+   STORIES — قهوه‌ای کهن + کرم (ادبی)
+   نسخه ارتقایافته: سازگار با HTML جدید + هماهنگ با تم سایت
+   ========================================================= */
+.stories-section {
+  --stories-bg: #221a13;
+  --stories-surface: #2e241a;
+  --stories-surface-2: #362a1e;
+  --stories-ink: #f5e8d8;
+  --stories-muted: #b8a890;
+  --stories-accent: #d8b888;
+  --stories-accent-soft: rgba(216, 184, 136, 0.12);
+  --stories-border: rgba(200, 170, 130, 0.2);
+  --stories-border-strong: rgba(200, 170, 130, 0.45);
+  --stories-radius: 16px;
+  --stories-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  --stories-shadow-hover: 0 22px 55px rgba(0, 0, 0, 0.45);
+
+  background: var(--stories-bg);
+  border-block: 1px solid rgba(200, 170, 130, 0.15);
+  color: var(--stories-ink);
+}
+
+/* ----- Hero داستانک‌ها ----- */
+.stories-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(3.5rem, 9vw, 6.5rem) 1.25rem clamp(2.75rem, 6vw, 4rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(216, 184, 136, 0.12), transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(216, 184, 136, 0.08), transparent 60%),
+    linear-gradient(160deg, #2a2016 0%, #221a13 55%, #1a140e 100%);
+  border-bottom: 1px solid rgba(200, 170, 130, 0.15);
+}
+.stories-hero-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.08;
+  background-image: radial-gradient(circle, var(--stories-accent) 1px, transparent 1.5px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+.stories-hero-inner {
+  max-width: 780px;
+  margin-inline: auto;
+  position: relative;
+}
+.stories-hero-kicker {
+  display: inline-block;
+  padding: 0.35rem 1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--stories-accent);
+  background: var(--stories-accent-soft);
+  border: 1px solid var(--stories-border);
+  border-radius: 999px;
+}
+.stories-hero h1 {
+  margin: 1.1rem 0 0.5rem;
+  font-family: var(--nastaliq);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--stories-ink);
+}
+.stories-hero h1 span {
+  display: block;
+  margin-top: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.5em;
+  font-weight: 400;
+  color: var(--stories-muted);
+}
+.stories-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin: 1.25rem 0;
+  color: var(--stories-accent);
+  font-size: 1rem;
+}
+.stories-ornament span {
+  display: block;
+  width: 60px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.45;
+}
+.stories-hero p {
+  max-width: 620px;
+  margin: 0 auto 1.85rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+  line-height: 2.1;
+  color: var(--stories-muted);
+}
+.stories-hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a140e;
+  text-decoration: none;
+  background: var(--stories-accent);
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.stories-hero-button:hover {
+  background: #e8d0a8;
+  transform: translateY(-2px);
+  box-shadow: var(--stories-shadow);
+}
+.stories-hero-button:focus-visible {
+  outline: 2px solid var(--stories-accent);
+  outline-offset: 4px;
+}
+.stories-hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--stories-muted);
+}
+.stories-hero-bottom i {
+  font-style: normal;
+  color: var(--stories-accent);
+}
+
+/* ----- بدنه اصلی ----- */
+.stories-main {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+}
+.stories-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+.stories-section .section-kicker {
+  color: var(--stories-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+.stories-heading h2 {
+  margin: 0.4rem 0 0.5rem;
+  font-family: var(--nastaliq);
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.6;
+  color: var(--stories-ink);
+}
+.stories-heading h2 em {
+  font-style: normal;
+  color: var(--stories-accent);
+}
+.stories-heading p {
+  margin: 0;
+  color: var(--stories-muted);
+  font-size: 0.95rem;
+}
+.stories-heading-index {
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: rgba(216, 184, 136, 0.28);
+}
+
+/* ----- نقل‌قول ----- */
+.stories-section .stories-intro {
+  position: relative;
+  max-width: none;
+  margin: 2rem 0 3rem;
+  padding: 1.5rem 2rem 1.5rem 3rem;
+  background: var(--stories-surface);
+  border: 1px solid var(--stories-border);
+  border-inline-start: 3px solid var(--stories-accent);
+  border-radius: var(--stories-radius);
+  color: var(--stories-muted);
+  font-size: 0.98rem;
+  line-height: 2.15;
+}
+.stories-intro p {
+  margin: 0;
+}
+.stories-quote-mark {
+  position: absolute;
+  top: 0.4rem;
+  inset-inline-start: 1rem;
+  font-family: Georgia, serif;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: rgba(216, 184, 136, 0.35);
+  pointer-events: none;
+}
+
+/* ----- گرید کارت‌ها ----- */
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* ----- کارت داستان ----- */
+.story-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--stories-surface);
+  border: 1px solid var(--stories-border);
+  border-radius: var(--stories-radius);
+  box-shadow: var(--stories-shadow);
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s ease, border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.story-card::before {
+  content: "❦";
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  font-family: Georgia, serif;
+  font-size: 2.8rem;
+  line-height: 1;
+  color: var(--stories-accent);
+  opacity: 0.08;
+  pointer-events: none;
+  z-index: 0;
+}
+.story-card:hover,
+.story-card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--stories-border-strong);
+  box-shadow: var(--stories-shadow-hover);
+}
+.story-card-link {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  z-index: 1;
+}
+.story-card-link:focus-visible {
+  outline: 2px solid var(--stories-accent);
+  outline-offset: -3px;
+  border-radius: var(--stories-radius);
+}
+.story-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 0.5rem;
+}
+.story-card-number {
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--stories-accent);
+  opacity: 0.7;
+  font-variant-numeric: tabular-nums;
+}
+.story-card-category {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--stories-accent);
+  background: var(--stories-accent-soft);
+  border: 1px solid var(--stories-border);
+  border-radius: 999px;
+}
+.story-card-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3a2d20, #2a2016);
+}
+.story-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.story-card:hover .story-card-image img {
+  transform: scale(1.05);
+}
+.story-card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(26, 20, 14, 0.55), transparent 60%);
+  pointer-events: none;
+}
+.story-card-no-image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--stories-accent);
+}
+.story-card-no-image span {
+  font-size: 2.4rem;
+  opacity: 0.8;
+}
+.story-card-no-image small {
+  font-size: 0.78rem;
+  color: var(--stories-muted);
+}
+.story-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+  padding: 1rem 1.25rem 1.25rem;
+}
+.story-card-content h3 {
+  margin: 0;
+  font-family: var(--nastaliq);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--stories-ink);
+}
+.story-card-subtitle {
+  font-size: 0.82rem;
+  color: var(--stories-accent);
+}
+.story-card-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 2;
+  color: var(--stories-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.story-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--stories-border);
+  font-size: 0.8rem;
+  color: var(--stories-muted);
+}
+.story-card-footer strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--stories-accent);
+  font-weight: 700;
+}
+.story-card-footer strong span {
+  transition: transform 0.3s ease;
+}
+.story-card:hover .story-card-footer strong span {
+  transform: translateX(-4px);
+}
+
+/* ----- حالت خالی ----- */
+.stories-empty {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  background: var(--stories-surface);
+  border: 1px dashed var(--stories-border-strong);
+  border-radius: var(--stories-radius);
+  color: var(--stories-muted);
+}
+.stories-empty > span {
+  font-size: 2rem;
+  color: var(--stories-accent);
+}
+.stories-empty h3 {
+  margin: 0.5rem 0 0.25rem;
+  font-family: var(--nastaliq);
+  font-size: 1.15rem;
+  color: var(--stories-ink);
+}
+.stories-empty p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* ----- جمله پایانی ----- */
+.stories-closing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  color: var(--stories-accent);
+  text-align: center;
+}
+.stories-closing p {
+  margin: 0;
+  color: var(--stories-muted);
+  font-size: 0.95rem;
+}
+.stories-closing span {
+  font-size: 1.1rem;
+  opacity: 0.8;
+}
+
+/* =========================================================
    PHILOSOPHY — مشکی + طلایی (تیره)
    ========================================================= */
 .philosophy-section {
@@ -954,12 +1383,47 @@ a.series-item:hover {
 .contact-item a:hover { color: var(--gold-light); }
 
 /* =========================================================
+   LITERARY SHELL — صفحات آثار ادبی
+   ========================================================= */
+.literary-shell .literary-title,
+.literary-shell .literary-subtitle,
+.literary-shell .literary-content h2,
+.literary-shell .literary-content h3,
+.literary-shell .literary-content h4,
+.literary-shell .literary-intro,
+.literary-shell .literary-footer > p {
+  font-family: "Noto Nastaliq Urdu", var(--nastaliq) !important;
+}
+.literary-shell .literary-title,
+.literary-shell .literary-content h2,
+.literary-shell .literary-content h3 {
+  font-weight: 700 !important;
+}
+
+/* فاصله‌گذاری اطلاعات نویسنده و تاریخ در صفحات آثار */
+.literary-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+  margin: 20px 0;
+}
+.literary-meta > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 9px;
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 @media (max-width: 1024px) {
   .books-grid,
   .screenplay-grid,
-  .poems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .poems-grid,
+  .stories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 900px) {
@@ -974,186 +1438,102 @@ a.series-item:hover {
   .featured-content { align-items: center; }
   .featured-content p { margin-inline: auto; }
   .contact-layout { grid-template-columns: 1fr; gap: 30px; }
-  .blog-grid, .blog-grid { grid-template-columns: 1fr; }
   .manifesto-grid, .philosophy-grid { grid-template-columns: 1fr; gap: 20px; }
   .manifesto-label, .philosophy-label { flex-direction: row; gap: 12px; }
   .series-list { grid-template-columns: 1fr; }
   .identity-grid, .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .new-work-items { flex-direction: column; align-items: center; }
   .new-work-item { width: 100%; max-width: 300px; }
+  .stories-heading { align-items: flex-start; }
 }
 
 @media (max-width: 680px) {
   body { font-size: 15px; }
   .container { width: min(var(--width), calc(100% - 28px)); }
   .hero h1 { font-size: clamp(30px, 9vw, 44px); }
-  .books-grid, .screenplay-grid, .poems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+  .books-grid,
+  .screenplay-grid,
+  .poems-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
   .book-info, .screenplay-info { padding: 12px; }
   .book-info h3, .screenplay-info h3 { font-size: 13px; }
-  .series-item { grid-template-columns: 32px 68px minmax(0, 1fr) 20px; gap: 10px; padding: 12px 2px; }
+
+  .series-item {
+    grid-template-columns: 32px 68px minmax(0, 1fr) 20px;
+    gap: 10px; padding: 12px 2px;
+  }
   .series-cover { width: 68px; }
   .series-content h3 { font-size: 13px; }
+
   .section-heading-split { flex-direction: column; gap: 8px; }
   .section-index { font-size: 2.4rem; }
+
   .poems-actions { flex-direction: column; align-items: stretch; }
   .poem-action { width: 100%; }
+
   .identity-item { padding: 14px 8px; border-bottom: 1px solid var(--line); }
   .identity-item:nth-child(odd) { border-inline-start: 0; }
+
+  /* داستانک‌ها در موبایل */
+  .stories-grid { grid-template-columns: 1fr; gap: 16px; }
+  .stories-heading { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .stories-heading-index { display: none; }
+  .stories-section .stories-intro {
+    padding: 1.25rem 1.25rem 1.25rem 2.75rem;
+    font-size: 0.92rem;
+  }
+  .story-card-content { padding: 0.9rem 1rem 1.1rem; }
+  .story-card-top { padding: 0.85rem 1rem 0.4rem; }
+  .story-card-content h3 { font-size: 1.05rem; }
 }
 
 @media (max-width: 390px) {
-  .books-grid, .screenplay-grid, .poems-grid { grid-template-columns: 1fr; }
+  .books-grid,
+  .screenplay-grid,
+  .poems-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
+/* =========================================================
+   ACCESSIBILITY — کاهش حرکت (هدفمند)
+   ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
+
+  .portrait-image img,
+  .book-cover img,
+  .screenplay-cover img,
+  .series-cover img,
+  .story-card-image img,
+  .book-card,
+  .screenplay-card,
+  .story-card,
+  .poem-card,
+  .poem-card-footer span,
+  .story-card-footer strong span,
+  .btn,
+  .series-arrow,
+  .stories-hero-button,
+  .poem-particle {
+    transition: none !important;
+    animation: none !important;
   }
+
   .poem-particle { display: none !important; }
-}
-/* =========================================================
-   STORIES — قهوه‌ای کهن + کرم (ادبی)
-   ========================================================= */
-.stories-section {
-  background: #221a13;
-  border-block: 1px solid rgba(200,170,130,.15);
-  padding-block: clamp(60px, 8vw, 100px);
-}
-.stories-section .section-kicker { color: #d8b888; }
-.stories-section .section-heading h2 em { color: #e8d0a8; }
-.stories-section .section-index { color: rgba(200,170,130,.4); }
-.stories-section .stories-intro {
-  max-width: 720px;
-  margin: -10px 0 25px;
-  color: #b8a890;
-  font-size: 15px;
-  line-height: 2.1;
-}
 
-.stories-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.story-card {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 26px 24px;
-  background: #2e241a;
-  border: 1px solid rgba(200,170,130,.2);
-  border-radius: 14px;
-  transition: transform .35s ease, border-color .35s ease,
-              box-shadow .35s ease;
-  text-decoration: none;
-  position: relative;
-  overflow: hidden;
-}
-.story-card:hover {
-  transform: translateY(-6px);
-  border-color: #d8b888;
-  box-shadow: 0 20px 50px rgba(0,0,0,.4);
-}
-.story-card::before {
-  content: "❦";
-  position: absolute;
-  top: 10px;
-  left: 16px;
-  font-size: 3rem;
-  line-height: 1;
-  color: #d8b888;
-  opacity: .08;
-  font-family: Georgia, serif;
-}
-.story-card-number {
-  font-family: Georgia, serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: #d8b888;
-  opacity: .6;
-}
-.story-card-category {
-  font-size: 11px;
-  font-weight: 700;
-  color: #d8b888;
-  letter-spacing: 1px;
-}
-.story-card h3 {
-  font-size: 1.1rem;
-  font-weight: 700;
-  line-height: 1.7;
-  margin: 0;
-  font-family: var(--nastaliq);
-  color: #f5e8d8;
-}
-.story-card-excerpt {
-  font-size: 14px;
-  color: #c0b0a0;
-  line-height: 2;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.story-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 6px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(200,170,130,.2);
-  font-size: 12px;
-  color: #a89880;
-}
-.story-card-footer span:last-child {
-  color: #d8b888;
-  font-weight: 700;
-  transition: transform .3s ease;
-}
-.story-card:hover .story-card-footer span:last-child {
-  transform: translateX(-4px);
-}
-.stories-empty {
-  grid-column: 1/-1;
-  text-align: center;
-  padding: 40px 20px;
-  color: #a89880;
-  font-size: 15px;
-}
-
-@media (max-width: 1024px) {
-  .stories-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 680px) {
-  .stories-grid { grid-template-columns: 1fr; gap: 12px; }
-  .story-card { padding: 20px 18px; }
-}
-
-/* اصلاح و تثبیت فونت نستعلیق داستانک‌ها */
-.literary-shell .literary-title,
-.literary-shell .literary-subtitle,
-.literary-shell .literary-content h2,
-.literary-shell .literary-content h3,
-.literary-shell .literary-content h4,
-.literary-shell .literary-intro,
-.literary-shell .literary-footer > p {
-  font-family: "Noto Nastaliq Urdu", serif !important;
-  font-weight: 400 !important;
-}
-/* فاصله‌گذاری اطلاعات نویسنده و تاریخ در صفحات آثار */
-.literary-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px 28px;
-  margin: 20px 0;
-}
-
-.literary-meta > span {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 9px;
+  .book-card:hover,
+  .screenplay-card:hover,
+  .story-card:hover,
+  .poem-card:hover,
+  .btn:hover,
+  .stories-hero-button:hover,
+  .series-item:hover .series-arrow,
+  .poem-card:hover .poem-card-footer span:last-child,
+  .story-card:hover .story-card-footer strong span {
+    transform: none !important;
+  }
 }
